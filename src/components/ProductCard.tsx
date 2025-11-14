@@ -76,11 +76,11 @@ export function ProductCard({ product }: ProductCardProps) {
         <div className="flex justify-between items-center mb-3">
           <div className="flex flex-col">
             <span className="text-sm text-gray-500">Category</span>
-            <span className="text-sm font-medium">{product.category}</span>
+            <span className="text-sm font-medium text-gray-500">{product.category}</span>
           </div>
           <div className="flex flex-col items-end">
             <span className="text-sm text-gray-500">Stock</span>
-            <span className="text-sm font-medium">{product.stock}</span>
+            <span className="text-sm font-medium text-gray-500">{product.stock}</span>
           </div>
         </div>
         

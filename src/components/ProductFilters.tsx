@@ -79,7 +79,7 @@ export function ProductFilters({ filters, onFiltersChange }: ProductFiltersProps
             id="category-filter"
             value={filters.category}
             onChange={handleCategoryChange}
-            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+            className="w-full px-3 py-2 border text-gray-500 border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent"
           >
             <option value="">All Categories</option>
             {categories.map((category) => (
@@ -130,7 +130,7 @@ export function ProductFilters({ filters, onFiltersChange }: ProductFiltersProps
             id="stock-filter"
             value={filters.inStock === undefined ? '' : filters.inStock.toString()}
             onChange={handleStockChange}
-            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+            className="w-full px-3 py-2 border text-gray-500 border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent"
           >
             <option value="">All Products</option>
             <option value="true">In Stock Only</option>
