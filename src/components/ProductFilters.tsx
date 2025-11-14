@@ -64,7 +64,7 @@ export function ProductFilters({ filters, onFiltersChange }: ProductFiltersProps
       category: '',
       minPrice: undefined,
       maxPrice: undefined,
-      inStock: true, // BUG: Should be undefined
+      inStock: undefined, // BUG: Should be undefined
     })
   }
   
