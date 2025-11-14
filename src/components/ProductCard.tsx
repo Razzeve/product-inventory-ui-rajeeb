@@ -80,7 +80,7 @@ export function ProductCard({ product }: ProductCardProps) {
             {product.name}
           </h3>
           {/* BUG: Stock badge is not screen reader friendly */}
-          <span className={`text-xs px-2 py-1 rounded ${getStockColor()}`}>
+          <span className={`text-xs px-2 py-1 rounded ${getStockColor()}`} role="status" aria-label={`Stock status: ${getStockStatus()}`}>
             {getStockStatus()}
           </span>
         </div>
