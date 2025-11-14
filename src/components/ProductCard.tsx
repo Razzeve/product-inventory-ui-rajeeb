@@ -30,9 +30,7 @@ export function ProductCard({ product }: ProductCardProps) {
     return 'text-success-600'
   }
   
-  // PERFORMANCE ISSUE: This calculation runs on every render
-  const discountedPrice = Math.random() > 0.7 ? product.price * 0.9 : null
-  
+
   return (
     <div className="bg-white rounded-lg shadow-md overflow-hidden border border-gray-200 hover:shadow-lg transition-shadow">
       {/* BUG: Image component is not optimized properly */}
@@ -49,11 +47,6 @@ export function ProductCard({ product }: ProductCardProps) {
         ) : (
           <div className="w-full h-full flex items-center justify-center">
             <span className="text-gray-400">No Image</span>
-          </div>
-        )}
-        {discountedPrice && (
-          <div className="absolute top-2 right-2 bg-error-500 text-white px-2 py-1 text-xs rounded">
-            Sale!
           </div>
         )}
       </div>
@@ -86,20 +79,9 @@ export function ProductCard({ product }: ProductCardProps) {
         
         <div className="flex justify-between items-center mb-4">
           <div className="flex items-baseline">
-            {discountedPrice ? (
-              <>
-                <span className="text-lg font-bold text-error-600">
-                  {formatPrice(discountedPrice)}
-                </span>
-                <span className="text-sm text-gray-500 line-through ml-2">
-                  {formatPrice(product.price)}
-                </span>
-              </>
-            ) : (
-              <span className="text-lg font-bold text-gray-900">
+             <span className="text-lg font-bold text-gray-900">
                 {formatPrice(product.price)}
               </span>
-            )}
           </div>
           <span className="text-xs text-gray-400">
             SKU: {product.sku}
