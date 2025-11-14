@@ -13,17 +13,40 @@ export function ProductCard({ product }: ProductCardProps) {
   const isOutOfStock = product.stock <= 0
   
   // BUG: Price formatting is incorrect - doesn't handle edge cases
-  const formatPrice = (price: number) => {
-    return `$${price.toFixed(2)}`
+ const formatPrice = (price: number | null | undefined) => {
+  if (price === null || price === undefined || isNaN(price)) {
+    return '$0.00'
   }
+  
+  if (price < 0) {
+    return `-$${Math.abs(price).toFixed(2)}`
+  }
+  
+  return new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency: 'USD',
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  }).format(price)
+}
   
   // BUG: Stock status logic has issues
-  const getStockStatus = () => {
-    if (product.stock === 0) return 'Out of Stock'
-    if (product.stock <= 5) return 'Low Stock' 
-    return 'In Stock'
+ const getStockStatus = () => {
+  const stock = product.stock
+  
+  if (stock === null || stock === undefined || isNaN(stock)) {
+    return 'Unknown'
   }
   
+  if (stock < 0) {
+    return 'Out of Stock'
+  }
+  
+  if (stock === 0) return 'Out of Stock'
+  if (stock <= 5) return 'Low Stock'
+  return 'In Stock'
+}
+
   const getStockColor = () => {
     if (product.stock === 0) return 'text-error-600'
     if (product.stock <= 5) return 'text-warning-600'
