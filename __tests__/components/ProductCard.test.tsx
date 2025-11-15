@@ -40,8 +40,7 @@ describe('ProductCard', () => {
 
   it('shows out of stock status and disables button', () => {
     render(<ProductCard product={outOfStockProduct} />)
-    
-    expect(screen.getByText('Out of Stock')).toBeInTheDocument()
+   expect(screen.getByRole('status', { name: 'Stock status: Out of Stock' })).toBeInTheDocument();
     
     const addToCartButton = screen.getByRole('button', { name: /out of stock/i })
     expect(addToCartButton).toBeDisabled()
